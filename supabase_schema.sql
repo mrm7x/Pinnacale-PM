@@ -55,6 +55,7 @@ CREATE TABLE IF NOT EXISTS projects (
     trello_link TEXT,
     sharepoint_link TEXT,
     sage_crm_link TEXT,
+    checklist JSONB,
     rag_scope TEXT DEFAULT 'green',
     rag_schedule TEXT DEFAULT 'green',
     rag_costs TEXT DEFAULT 'green',

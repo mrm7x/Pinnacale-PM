@@ -605,7 +605,7 @@ export default function App() {
     }
   };
 
-  const handleUpdateProject = async (updatedProject: Project) => {
+  const handleUpdateProject = async (updatedProject: Project, opts?: { silent?: boolean }) => {
     const nextProjects = projects.map(p => p.id === updatedProject.id ? updatedProject : p);
     await saveProjectsState(nextProjects);
 
@@ -614,7 +614,7 @@ export default function App() {
     if (originalProject && originalProject.startDate !== updatedProject.startDate) {
       await rescheduleProjectTasks(updatedProject.id, updatedProject.startDate, tasks);
     }
-    addToast('Project details updated successfully!', 'success');
+    if (!opts?.silent) addToast('Project details updated successfully!', 'success');
   };
 
   const handleDuplicateProject = async (

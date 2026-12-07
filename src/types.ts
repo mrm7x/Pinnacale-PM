@@ -81,6 +81,16 @@ export interface Project {
   isTemplate?: boolean;
   icon?: string;
   colorTheme?: string;
+  /** Onboarding checklist. Undefined = never edited, so the standard items show. */
+  checklist?: ChecklistItem[];
+}
+
+export interface ChecklistItem {
+  id: string;
+  text: string;
+  done: boolean;
+  dueDate?: string | null; // YYYY-MM-DD
+  responsible?: string;    // free text: may be customer staff
 }
 
 export interface Communication {

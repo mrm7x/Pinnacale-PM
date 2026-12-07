@@ -1,0 +1,60 @@
+.checklist-card { padding: 0; }
+.checklist-header { padding: 18px 22px 14px; margin: 0; border-bottom: 1px solid var(--border-color); flex-wrap: wrap; gap: 12px; }
+.checklist-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+.checklist-summary { display: flex; align-items: center; gap: 8px; }
+.checklist-progress { width: 160px; height: 6px; border-radius: 3px; background: var(--track); overflow: hidden; }
+.checklist-progress > div { height: 100%; background: var(--success); transition: width var(--transition-normal); }
+
+.checklist-scroll { overflow-x: auto; }
+.checklist-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.checklist-table th {
+  text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--text-secondary); background: var(--bg-tertiary); padding: 9px 10px; border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+.checklist-table td { padding: 6px 10px; border-bottom: 1px solid var(--border-color); vertical-align: middle; }
+.checklist-table tbody tr:last-child td { border-bottom: none; }
+
+/* Status colour: a left stripe plus a faint row tint. */
+.cl-row td:first-child { box-shadow: inset 4px 0 0 var(--cl-stripe); }
+.cl-row-green, .cl-row-done { --cl-stripe: var(--success); }
+.cl-row-amber { --cl-stripe: var(--warning); background: var(--warning-light); }
+.cl-row-red { --cl-stripe: var(--danger); background: var(--danger-light); }
+.cl-row-done .cl-input-text { text-decoration: line-through; color: var(--text-secondary); }
+.cl-row:hover { background-color: var(--hover); }
+.cl-row-amber:hover { background: color-mix(in srgb, var(--warning-light) 80%, var(--warning) 6%); }
+.cl-row-red:hover { background: color-mix(in srgb, var(--danger-light) 80%, var(--danger) 6%); }
+.cl-dragging { opacity: .45; }
+
+.cl-col-grip { width: 22px; color: var(--text-tertiary); cursor: grab; padding-right: 0 !important; }
+.cl-col-num { width: 32px; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+.cl-col-done { width: 52px; text-align: center !important; }
+.cl-col-done .win-checkbox { vertical-align: middle; }
+.cl-col-resp { width: 200px; }
+.cl-col-due { width: 170px; }
+.cl-col-status { width: 100px; }
+.cl-col-actions { width: 104px; white-space: nowrap; text-align: right; }
+.cl-col-actions .btn-icon { padding: 5px; }
+.cl-delete:hover { color: var(--danger); }
+
+.cl-input {
+  width: 100%; min-height: 32px; padding: 5px 8px; border: 1px solid transparent; border-radius: var(--radius-sm);
+  background: transparent; color: var(--text-primary); font: inherit; outline: none;
+}
+.cl-input:hover:not(:disabled) { border-color: var(--border-strong); background: var(--input-fill); }
+.cl-input:focus { border-color: var(--accent-ink); box-shadow: 0 0 0 3px var(--accent-soft); background: var(--input-fill); }
+.cl-input:disabled { cursor: default; }
+.cl-input-text { font-weight: 500; }
+
+.cl-pill {
+  display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; white-space: nowrap;
+}
+.cl-green { background: var(--success-light); color: var(--success); }
+.cl-done { background: var(--track); color: var(--text-secondary); }
+.cl-amber { background: var(--warning-light); color: var(--warning); border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent); }
+.cl-red { background: var(--danger-light); color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent); }
+
+.cl-empty { text-align: center; color: var(--text-secondary); padding: 24px !important; }
+
+.checklist-add { display: flex; gap: 8px; padding: 14px 22px; border-top: 1px solid var(--border-color); background: var(--bg-tertiary); }
+.checklist-add .btn { white-space: nowrap; }

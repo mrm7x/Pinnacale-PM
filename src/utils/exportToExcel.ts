@@ -1,6 +1,7 @@
 import ExcelJS from 'exceljs';
 import type { Project, Task, Consultant, ProjectAvailability } from '../types';
 import { addAvailabilitySheet } from './exportAvailabilitySheet';
+import { addChecklistSheet } from './checklist';
 import { TIMELINE_HEADER_ROWS, weekStartBorder, writeTimelineHeader } from './excelDateHeader';
 import {
   BRAND, FONT, STATUS_STYLE, applySheetChrome, line, loadLogoPng,
@@ -494,6 +495,7 @@ export function buildProjectWorkbook(
 
   const ctx: SheetContext = { project, flatList, logoId };
   addTaskSheet(workbook, ctx, consultants);
+  addChecklistSheet(workbook, project, logoId);
   addGanttSheet(workbook, ctx);
   addAvailabilitySheet(workbook, project, projectTasks, availability, logoId);
 

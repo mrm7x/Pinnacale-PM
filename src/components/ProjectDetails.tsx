@@ -19,6 +19,7 @@ import { WinComboBox } from './winui/WinComboBox';
 import { WinDatePicker } from './winui/WinDatePicker';
 import GanttChart from './GanttChart';
 import AvailabilityTab from './AvailabilityTab';
+import ChecklistTab from './ChecklistTab';
 import { api } from '../utils/api';
 import EditProjectModal from './EditProjectModal';
 import TaskListV2 from './TaskListV2';
@@ -33,7 +34,7 @@ interface ProjectDetailsProps {
   communications: Communication[];
   selectedProjectId: string | null;
   onSelectProject: (id: string | null) => void;
-  onUpdateProject: (project: Project) => void;
+  onUpdateProject: (project: Project, opts?: { silent?: boolean }) => void;
   onDeleteProject: (id: string) => void;
   onCreateTask: (task: Omit<Task, 'id'>) => void;
   onInsertTasks: (tasks: Task[], reorder?: { id: string; sortOrder: number }[], replaced?: Task[]) => void;
@@ -1202,6 +1203,15 @@ export default function ProjectDetails({
               onBulkUpdateTasks={onBulkUpdateTasks}
               onBulkDeleteTasks={onBulkDeleteTasks}
               onReorderTasks={onReorderTasks}
+              onAddToast={onAddToast}
+            />
+          )}
+
+          {activeProjectTab === 'checklist' && activeProject && (
+            <ChecklistTab
+              project={activeProject}
+              canEdit={canEditProject(activeUser, activeProject)}
+              onUpdateProject={onUpdateProject}
               onAddToast={onAddToast}
             />
           )}

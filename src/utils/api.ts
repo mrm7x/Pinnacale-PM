@@ -27,6 +27,7 @@ function mapProjectFromDb(db: any): Project {
     ragOverall: db.rag_overall,
     status: db.status || 'new',
     isTemplate: !!db.is_template,
+    checklist: Array.isArray(db.checklist) ? db.checklist : undefined,
     createdAt: db.created_at
   };
 }
@@ -55,6 +56,7 @@ function mapProjectToDb(p: Project) {
     rag_overall: p.ragOverall || 'green',
     status: p.status || 'new',
     is_template: !!p.isTemplate,
+    checklist: p.checklist ?? null,
     created_at: p.createdAt
   };
 }

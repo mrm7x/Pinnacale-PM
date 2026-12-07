@@ -1,9 +1,9 @@
-import { LayoutDashboard, ListChecks, GanttChartSquare, Gauge, MessageSquareText, CalendarDays } from 'lucide-react';
+import { LayoutDashboard, ListChecks, ClipboardCheck, GanttChartSquare, Gauge, MessageSquareText, CalendarDays } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 // The views inside a project. 'tasks' is the legacy task list, kept in the
 // type so old code paths still compile; it has no tab of its own.
-export type ProjectTab = 'overview' | 'tasks' | 'tasks-v2' | 'gantt' | 'availability' | 'rag' | 'communications';
+export type ProjectTab = 'overview' | 'tasks' | 'tasks-v2' | 'checklist' | 'gantt' | 'availability' | 'rag' | 'communications';
 
 export interface ProjectTabDef {
   id: ProjectTab;
@@ -17,6 +17,7 @@ export interface ProjectTabDef {
 export const PROJECT_TABS: ProjectTabDef[] = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
   { id: 'tasks-v2', label: 'Tasks', icon: ListChecks },
+  { id: 'checklist', label: 'Checklist', icon: ClipboardCheck },
   { id: 'gantt', label: 'Gantt', icon: GanttChartSquare },
   { id: 'availability', label: 'Holiday / Availability', icon: CalendarDays, customerHidden: true },
   { id: 'rag', label: 'RAG', icon: Gauge, customerHidden: true },
